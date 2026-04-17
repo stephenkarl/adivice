@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三万块的第一步 · 一份给艺术生朋友的理财入门手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@300..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.2.4/lxgwwenkaiscreen.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#F6EAD4;
+  --paper-2:#EFDDB8;
+  --paper-3:#E5D0A4;
+  --ink:#2A2622;
+  --ink-soft:#554A3E;
+  --ink-ghost:#8A7E6E;
+  --sage:#6B8E5A;
+  --sage-deep:#4A6B3D;
+  --navy:#3B5A7A;
+  --navy-deep:#2A4259;
+  --terra:#C8603F;
+  --terra-deep:#A04426;
+  --gold:#C9A961;
+  --rose:#D48A8A;
+  --alert:#B84B4B;
+  --rule:rgba(42,38,34,.16);
+  --rule-soft:rgba(42,38,34,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:"LXGW WenKai Screen","Lora",Georgia,serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+
+/* paper texture */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;background-image:
+  radial-gradient(circle at 20% 30%,rgba(201,169,97,.08) 0,transparent 40%),
+  radial-gradient(circle at 80% 70%,rgba(212,138,138,.06) 0,transparent 40%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body > *{position:relative;z-index:1}
+
+.label{font-family:"Manrope",sans-serif;font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--ink-ghost)}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.serif{font-family:"DM Serif Display","Lora",serif}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 48px}
+@media (max-width:768px){.wrap{padding:0 22px}}
+
+/* masthead */
+.masthead{padding:32px 0 20px;border-bottom:1px dashed var(--rule);display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.masthead h4{font-family:"DM Serif Display",serif;font-style:italic;font-size:20px;letter-spacing:.01em;color:var(--terra)}
+.masthead h4 span{color:var(--ink-soft);font-style:normal}
+.masthead .meta{display:flex;gap:2rem;align-items:center}
+.masthead .meta .dot{width:8px;height:8px;background:var(--terra);border-radius:50%}
+
+/* hero */
+.hero{padding:100px 0 120px;position:relative}
+.hero .stamp{position:absolute;right:20px;top:40px;transform:rotate(4deg);color:var(--terra);opacity:.9;font-family:"DM Serif Display",serif;font-style:italic;font-size:18px;padding:10px 18px;border:1.5px solid var(--terra);border-radius:4px;text-align:center;line-height:1.3;background:rgba(246,234,212,.6)}
+.hero .stamp small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-family:"Manrope",sans-serif;font-style:normal;font-weight:500;margin-top:4px}
+.hero .overline{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+.hero .overline::before{content:"";width:42px;height:1px;background:var(--terra)}
+.hero h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(56px,10vw,140px);line-height:1.02;letter-spacing:-.015em;color:var(--ink);margin-bottom:24px}
+.hero h1 em{color:var(--terra);font-style:italic}
+.hero h1 .subtle{display:block;font-size:.52em;font-style:italic;color:var(--ink-soft);font-weight:400;margin-top:8px;letter-spacing:-.01em}
+.hero .kicker{font-size:22px;line-height:1.75;color:var(--ink-soft);max-width:680px;margin-top:20px}
+.hero .byline{margin-top:56px;display:flex;gap:2.5rem;flex-wrap:wrap;align-items:baseline;padding-top:28px;border-top:1px dashed var(--rule)}
+.hero .byline .block span{display:block}
+.hero .byline .val{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink);margin-top:5px}
+
+/* section */
+.section{padding:88px 0;border-top:1px dashed var(--rule)}
+.section-head{margin-bottom:48px}
+.section-head .num{font-family:"DM Serif Display",serif;font-style:italic;color:var(--terra);font-size:20px;letter-spacing:.04em}
+.section-head h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(36px,5.5vw,68px);letter-spacing:-.02em;line-height:1.05;margin:6px 0 16px;color:var(--ink)}
+.section-head h3 em{color:var(--terra);font-style:italic}
+.section-head .sub{font-size:17px;color:var(--ink-soft);max-width:640px;line-height:1.75}
+
+/* note — opening letter */
+.letter{padding:80px 0 40px}
+.letter .inner{max-width:700px;margin:0 auto}
+.letter p{font-size:17.5px;line-height:1.95;color:var(--ink-soft);margin-bottom:1.3em}
+.letter p:first-of-type::first-letter{font-family:"DM Serif Display",serif;font-size:4.4em;float:left;line-height:.9;margin:.06em .1em -.05em 0;color:var(--terra)}
+.letter p strong{color:var(--ink);background:linear-gradient(transparent 65%,rgba(200,96,63,.18) 65%)}
+.letter .sign{font-family:"DM Serif Display",serif;font-style:italic;font-size:19px;margin-top:36px;color:var(--ink)}
+
+/* three buckets visual */
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+@media (max-width:880px){.buckets{grid-template-columns:1fr}}
+.bucket{background:var(--paper);padding:44px 32px;transition:background .35s}
+.bucket.sage{background:linear-gradient(180deg,var(--paper) 0%,rgba(107,142,90,.08) 100%)}
+.bucket.navy{background:linear-gradient(180deg,var(--paper) 0%,rgba(59,90,122,.08) 100%)}
+.bucket.terra{background:linear-gradient(180deg,var(--paper) 0%,rgba(200,96,63,.1) 100%)}
+.bucket .cap{font-family:"Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:600;margin-bottom:18px}
+.bucket.sage .cap{color:var(--sage-deep)}
+.bucket.navy .cap{color:var(--navy-deep)}
+.bucket.terra .cap{color:var(--terra-deep)}
+.bucket h4{font-family:"DM Serif Display",serif;font-size:34px;font-weight:400;line-height:1.1;margin-bottom:18px}
+.bucket h4 small{display:block;font-family:"LXGW WenKai Screen",serif;font-size:15px;color:var(--ink-soft);margin-top:6px;font-style:normal}
+.bucket .pct{font-family:"DM Serif Display",serif;font-style:italic;font-size:56px;line-height:1}
+.bucket.sage .pct{color:var(--sage)}
+.bucket.navy .pct{color:var(--navy)}
+.bucket.terra .pct{color:var(--terra)}
+.bucket .desc{color:var(--ink-soft);font-size:14.5px;line-height:1.75;margin-top:16px}
+.bucket .duration{margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule);display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-ghost)}
+.bucket .duration b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace}
+
+/* product cards */
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+@media (max-width:700px){.prod-grid{grid-template-columns:1fr}}
+.prod{background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;padding:24px 26px;position:relative;transition:transform .3s,box-shadow .3s}
+.prod:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(42,38,34,.08)}
+.prod .tag{position:absolute;top:-8px;right:16px;background:var(--ink);color:var(--paper);font-family:"Manrope",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:2px;font-weight:500}
+.prod.gold .tag{background:var(--gold);color:var(--ink)}
+.prod.sage .tag{background:var(--sage-deep)}
+.prod.navy .tag{background:var(--navy-deep)}
+.prod.terra .tag{background:var(--terra-deep)}
+.prod .code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-ghost);letter-spacing:.02em}
+.prod h5{font-family:"DM Serif Display",serif;font-size:22px;line-height:1.2;margin:6px 0 12px;color:var(--ink)}
+.prod .key{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;padding:10px 0;border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule)}
+.prod .key div{font-size:12px;color:var(--ink-soft)}
+.prod .key div span{display:block;font-family:"JetBrains Mono",monospace;color:var(--ink);font-weight:500;margin-top:2px;font-size:13.5px}
+.prod .note{font-size:13.5px;color:var(--ink-soft);line-height:1.65;margin-top:8px}
+.prod .note b{color:var(--ink)}
+
+/* callout */
+.callout{background:var(--paper-2);border-left:3px solid var(--gold);padding:22px 26px;margin:32px 0;border-radius:0 3px 3px 0}
+.callout .cap{font-family:"Manrope",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.callout p{font-size:15px;line-height:1.75;color:var(--ink-soft)}
+.callout p b{color:var(--ink)}
+
+/* portfolio illustration */
+.allocation{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:20px 0}
+@media (max-width:900px){.allocation{grid-template-columns:1fr}}
+.allocation .chart-wrap{background:var(--paper-2);border:1px solid var(--rule);padding:32px;border-radius:3px;position:relative}
+.allocation .chart-wrap .center-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.allocation .chart-wrap .center-text b{font-family:"DM Serif Display",serif;font-size:38px;color:var(--ink);display:block;line-height:1}
+.allocation .chart-wrap .center-text span{font-size:12px;color:var(--ink-ghost);letter-spacing:.1em}
+.alloc-list{display:flex;flex-direction:column;gap:14px}
+.alloc-item{display:grid;grid-template-columns:8px 1fr auto;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.alloc-item .dot{width:10px;height:10px;border-radius:50%;margin-top:6px}
+.alloc-item .name{color:var(--ink)}
+.alloc-item .name em{display:block;font-style:normal;color:var(--ink-soft);font-size:13px;margin-top:2px}
+.alloc-item .val{font-family:"JetBrains Mono",monospace;text-align:right}
+.alloc-item .val b{font-size:18px;color:var(--ink);display:block}
+.alloc-item .val span{font-size:12px;color:var(--ink-ghost)}
+
+/* insurance grid */
+.ins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+@media (max-width:900px){.ins-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:500px){.ins-grid{grid-template-columns:1fr}}
+.ins-card{background:var(--paper-2);border:1px solid var(--rule);padding:24px 20px;border-radius:3px;text-align:center}
+.ins-card .pri{font-family:"DM Serif Display",serif;font-style:italic;color:var(--rose);font-size:14px;letter-spacing:.06em;margin-bottom:10px}
+.ins-card .pri.essential{color:var(--terra)}
+.ins-card h5{font-family:"DM Serif Display",serif;font-size:22px;margin-bottom:12px}
+.ins-card .budget{font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--ink);margin-bottom:6px}
+.ins-card .budget small{font-size:12px;color:var(--ink-ghost)}
+.ins-card .note{font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+/* pitfalls */
+.danger{background:rgba(184,75,75,.06);border:1px solid rgba(184,75,75,.3);padding:36px 32px;border-radius:3px;margin-top:32px}
+.danger .cap{font-family:"Manrope",sans-serif;color:var(--alert);font-weight:600;letter-spacing:.2em;font-size:11px;text-transform:uppercase;margin-bottom:14px}
+.danger h4{font-family:"DM Serif Display",serif;font-size:28px;color:var(--ink);margin-bottom:20px}
+.danger ul{list-style:none}
+.danger li{padding:12px 0;border-bottom:1px dashed rgba(184,75,75,.2);font-size:15px;line-height:1.7;color:var(--ink-soft);display:grid;grid-template-columns:auto 1fr;gap:16px}
+.danger li:last-child{border-bottom:none}
+.danger li .x{color:var(--alert);font-family:"DM Serif Display",serif;font-style:italic;font-size:22px;line-height:1}
+.danger li b{color:var(--ink);display:block;margin-bottom:2px;font-weight:500}
+
+/* sage box - where to learn */
+.learn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+@media (max-width:700px){.learn-grid{grid-template-columns:1fr}}
+.learn-card{background:rgba(107,142,90,.08);border:1px solid rgba(107,142,90,.25);padding:24px 26px;border-radius:3px}
+.learn-card .cap{font-family:"Manrope",sans-serif;color:var(--sage-deep);letter-spacing:.18em;font-size:10px;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.learn-card h5{font-family:"DM Serif Display",serif;font-size:20px;margin-bottom:8px;color:var(--ink)}
+.learn-card p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+.learn-card ul{list-style:none;margin-top:8px}
+.learn-card li{padding:4px 0;font-size:13.5px;color:var(--ink-soft)}
+.learn-card li::before{content:"·";color:var(--sage);margin-right:8px;font-weight:bold}
+
+/* closing */
+.closing{padding:100px 0 40px;text-align:center}
+.closing h2{font-family:"DM Serif Display",serif;font-weight:400;font-style:italic;font-size:clamp(32px,5vw,56px);line-height:1.15;margin-bottom:28px;color:var(--ink)}
+.closing h2 em{color:var(--terra);font-style:italic;border-bottom:2px dashed var(--terra)}
+.closing p{font-size:17px;max-width:620px;margin:0 auto;color:var(--ink-soft);line-height:1.85}
+
+/* footer */
+footer{padding:60px 0 80px;border-top:1px dashed var(--rule);margin-top:40px}
+footer .cols{display:grid;grid-template-columns:1fr 2fr;gap:56px}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr}}
+footer h5{font-family:"Manrope",sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--ink-ghost);margin-bottom:16px;font-weight:600}
+footer p.disclaim{font-size:13px;color:var(--ink-soft);line-height:1.85}
+footer p.disclaim b{color:var(--ink)}
+footer ul{list-style:none}
+footer ul li{padding:6px 0;border-bottom:1px dashed var(--rule-soft);font-size:13px}
+footer ul li a{color:var(--ink-soft);text-decoration:none;transition:color .2s}
+footer ul li a:hover{color:var(--terra)}
+footer .signoff{margin-top:36px;padding-top:20px;border-top:1px dashed var(--rule);font-family:"DM Serif Display",serif;font-style:italic;color:var(--ink-ghost);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* animation */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{animation:fadeUp 1s cubic-bezier(.2,.7,.15,1) both}
+.hero .kicker{animation:fadeUp 1s cubic-bezier(.2,.7,.15,1) both;animation-delay:.25s}
+.hero .byline{animation:fadeUp 1s cubic-bezier(.2,.7,.15,1) both;animation-delay:.45s}
+.hero .stamp{animation:fadeUp 1s cubic-bezier(.2,.7,.15,1) both;animation-delay:.6s}
+
+.ribbon{display:inline-block;background:var(--terra);color:var(--paper);padding:4px 14px;font-family:"DM Serif Display",serif;font-style:italic;font-size:14px;letter-spacing:.03em;transform:rotate(-1deg)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- masthead -->
+<div class="masthead">
+  <h4>三万块 <span>· 的第一步</span></h4>
+  <div class="meta">
+    <span class="dot"></span>
+    <span class="label">PRIMER № 01</span>
+    <span class="label">2026 春 · 四川</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stamp">科普<br>不是推荐<small>FOR EDUCATION ONLY</small></div>
+  <div class="overline"><span class="label">A GUIDE FOR FIRST-TIME INVESTORS · 给第一次理财的人</span></div>
+  <h1 class="serif">三万块的<em>第一步</em>，<br>比"买什么"<br>更重要的是<em>怎么分</em>。<br><span class="subtle">—— 一份给艺术生朋友的入门手册</span></h1>
+  <p class="kicker">这不是一份"让你赚更多"的魔法清单。它是一张地图——告诉你钱有几种"用途"、市面上常见的"工具"长什么样、哪些坑别踩。读完它，你不会变成专家；但你可以和任何理财顾问平等地对话，不被带节奏。</p>
+
+  <div class="byline">
+    <div class="block"><span class="label">给</span><span class="val">23 岁 · 艺术生 · 四川</span></div>
+    <div class="block"><span class="label">金额</span><span class="val">RMB 30,000</span></div>
+    <div class="block"><span class="label">整理时间</span><span class="val">2026 / 04 / 17</span></div>
+    <div class="block"><span class="label">阅读时长</span><span class="val">~ 12 MIN</span></div>
+  </div>
+</section>
+
+</div>
+
+<!-- letter section -->
+<section class="letter" style="background:linear-gradient(180deg,transparent,rgba(200,96,63,.05),transparent)">
+  <div class="wrap">
+    <div class="inner">
+      <p class="label" style="margin-bottom:20px;color:var(--terra)">A NOTE TO THE READER · 开头几句话</p>
+      <p>理财这件事，网上的信息两极分化：要么是"三万变三百万"的暴富神话，要么是一堆看不懂的 K 线和名词。两种都没什么用。<strong>真相介于两者之间，而且其实很朴素</strong>——把钱分成几份、每份匹配对应的用途、选最简单最透明的工具、长期稳定地做下去。</p>
+      <p>这份手册里会出现一些具体产品名字（比如余额宝、沪深300ETF），但它们是"<b style="color:var(--terra)">例子</b>"而不是"推荐"——目的是让你看到"这类东西长什么样"。真正适合你的产品，请让了解你全部情况的人（比如你信任的朋友、银行理财经理、持牌顾问）来给你定具体答案。</p>
+      <p>最后：<strong>3 万对 23 岁的你来说是一笔真钱</strong>。它够你抗一次失业、一次生病、或者一次把握住机会的启动资金。所以第一要务不是"让它涨"，而是"让它在该在的时候还在"。</p>
+      <p class="sign">—— Claude, 为你的朋友整理</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- Section 1: Three-bucket framework -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">FRAMEWORK · 核心方法</div>
+    <div class="num serif">№ 01</div>
+    <h3 class="serif">先做<em>一件事</em>：把三万块分成三笔。</h3>
+    <p class="sub">这是中国理财圈子里被反复提到的"<b>三笔钱</b>"框架——它不教你怎么投，它教你怎么<b>想</b>。想清楚了再选工具。</p>
+  </div>
+
+  <div class="buckets">
+    <div class="bucket sage">
+      <div class="cap">① 活钱 · Liquidity</div>
+      <h4 class="serif">随时能用的钱<small>emergency · cash-at-hand</small></h4>
+      <div class="pct serif">20–30%</div>
+      <p class="desc">用来抗风险的"安全垫"——失业一段时间、突然生病、家里有急事。要求只有一个：<b>随时能取出来</b>。不求收益，只求稳。</p>
+      <div class="duration"><span>参考金额</span><b>6,000 – 9,000</b></div>
+      <div class="duration"><span>期限感</span><b>随时 / T+0</b></div>
+    </div>
+    <div class="bucket navy">
+      <div class="cap">② 稳钱 · Stable Core</div>
+      <h4 class="serif">1–3 年用不到的钱<small>short-to-mid-term · safety core</small></h4>
+      <div class="pct serif">30–40%</div>
+      <p class="desc">定金、搬家、学习进修、未来可能的旅行。愿意锁定一阵换一点儿稳定收益。<b>不追求大涨，也不愿意承受 -20% 那种波动。</b></p>
+      <div class="duration"><span>参考金额</span><b>9,000 – 12,000</b></div>
+      <div class="duration"><span>期限感</span><b>1 – 3 年</b></div>
+    </div>
+    <div class="bucket terra">
+      <div class="cap">③ 长钱 · Growth</div>
+      <h4 class="serif">3 年以上都不动的钱<small>long-term · growth engine</small></h4>
+      <div class="pct serif">30–40%</div>
+      <p class="desc">真正的"投资"部分。你愿意承受市场波动，用<b>时间</b>换回报。23 岁最大的优势就是——你有时间。复利是用十年起算的游戏。</p>
+      <div class="duration"><span>参考金额</span><b>9,000 – 12,000</b></div>
+      <div class="duration"><span>期限感</span><b>3 年+</b></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">✱ 小知识 · 为什么这样分</div>
+    <p><b>因为人的生活从来不是"线性"的。</b>如果全部投进股市，生病那天正好碰上大跌，你就只能割肉；全部存定期，又会被通胀慢慢侵蚀。分三笔是一种"和生活的不确定性和解"的办法——不追求某一笔最赚，而是保证<b>任何时候都不会被某一笔拖垮</b>。</p>
+  </div>
+</section>
+
+<!-- SECTION 2: Tier 1 products -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">BUCKET ①</div>
+    <div class="num serif" style="color:var(--sage-deep)">№ 02 · 活钱</div>
+    <h3 class="serif">随时能用的钱，放哪里？</h3>
+    <p class="sub">目标：<b>安全、随时取、比活期高一点点</b>。这一档不用折腾太多，选 1–2 个就够了。</p>
+  </div>
+
+  <div class="prod-grid">
+    <div class="prod sage">
+      <span class="tag">货币基金 · MMF</span>
+      <div class="code">余额宝 · 天弘基金 000198</div>
+      <h5 class="serif">余额宝</h5>
+      <div class="key">
+        <div>7日年化<span>~1.3–2.0%</span></div>
+        <div>取用<span>T+0 即时到账（1万内）</span></div>
+        <div>起购<span>0.01 元</span></div>
+      </div>
+      <p class="note">最老牌的互联网货基，支付宝里原生。<b>优点</b>：简单、几乎等同于活期但利息略高。<b>缺点</b>：收益率一路下行，目前在历史低位。</p>
+    </div>
+
+    <div class="prod sage">
+      <span class="tag">货币基金组合 · MMF</span>
+      <div class="code">微信 · 零钱通</div>
+      <h5 class="serif">微信零钱通</h5>
+      <div class="key">
+        <div>7日年化<span>~1.7–2.7%</span></div>
+        <div>取用<span>T+0 即时（限额内）</span></div>
+        <div>起购<span>0.01 元</span></div>
+      </div>
+      <p class="note">接入 19 只货币基金，<b>可以切换挑稍高收益的那只</b>。功能上和余额宝几乎一样，选一个用起来顺手的即可。</p>
+    </div>
+
+    <div class="prod sage">
+      <span class="tag">银行 · 零钱理财</span>
+      <div class="code">各大银行 APP · "活期+" 类产品</div>
+      <h5 class="serif">银行零钱理财</h5>
+      <div class="key">
+        <div>7日年化<span>~2.0–2.5%</span></div>
+        <div>取用<span>T+0 / T+1</span></div>
+        <div>起购<span>1 元 – 100 元不等</span></div>
+      </div>
+      <p class="note">招行"朝朝宝"、工行"添利宝"这类。<b>收益通常比余额宝略高</b>，适合把大头放银行系统里、小头留支付宝方便日常消费。</p>
+    </div>
+
+    <div class="prod sage">
+      <span class="tag">备选 · 兜底</span>
+      <div class="code">银行 · 活期 / 七天通知存款</div>
+      <h5 class="serif">银行活期</h5>
+      <div class="key">
+        <div>利率<span>0.15–0.35%</span></div>
+        <div>取用<span>完全随时</span></div>
+        <div>保障<span>50万存款保险</span></div>
+      </div>
+      <p class="note">利率最低，<b>但绝对安全</b>。其实把"应急的应急"放点现金在活期里，心理上的踏实感值得那点利率损失。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: Tier 2 products -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">BUCKET ②</div>
+    <div class="num serif" style="color:var(--navy-deep)">№ 03 · 稳钱</div>
+    <h3 class="serif">稳健底仓的几种选项。</h3>
+    <p class="sub">目标：<b>不追高收益，追求"基本不亏"和"略好于通胀"</b>。在 1–3 年周期内获得一个能睡着觉的回报。</p>
+  </div>
+
+  <div class="prod-grid">
+    <div class="prod navy">
+      <span class="tag">国家信用 · 最稳</span>
+      <div class="code">财政部 · 储蓄国债（凭证式/电子式）</div>
+      <h5 class="serif">储蓄国债</h5>
+      <div class="key">
+        <div>利率（2025秋发行）<span>3年 1.63% · 5年 1.70%</span></div>
+        <div>起购<span>100 元起</span></div>
+        <div>提前赎回<span>可，但利息打折</span></div>
+      </div>
+      <p class="note">中国信用最高的个人理财产品。国家兜底，本金绝对安全。<b>缺点</b>：每期名额有限，需要去银行柜台/APP抢；利率随新一期重新定。</p>
+    </div>
+
+    <div class="prod navy">
+      <span class="tag">基金 · 压舱石</span>
+      <div class="code">公募基金 · 纯债型 / 中短债基金</div>
+      <h5 class="serif">纯债基金 / 短债基金</h5>
+      <div class="key">
+        <div>历史年化<span>2%–5% 区间</span></div>
+        <div>波动<span>小（罕见但可能短期亏）</span></div>
+        <div>起购<span>多数 10 元起</span></div>
+      </div>
+      <p class="note">投资国债、金融债、企业债。<b>注意</b>：虽然叫"债券基金"，也<b>不是保本</b>——2022 年底、2024 年末都有过 -1% 到 -3% 的波动，别把它当存款。</p>
+    </div>
+
+    <div class="prod navy">
+      <span class="tag">银行 · 锁定期</span>
+      <div class="code">银行 · 大额存单 / 定期</div>
+      <h5 class="serif">大额存单 / 定期</h5>
+      <div class="key">
+        <div>3年期利率<span>~1.5–2.0%（2025 末）</span></div>
+        <div>起购<span>大额存单 20万起 / 定期 50元起</span></div>
+        <div>保障<span>50万存款保险</span></div>
+      </div>
+      <p class="note">3 万的预算做不到大额存单门槛，但<b>普通定期可以</b>。利率已经降到历史低位，但胜在本金100%安全（50万以内）。</p>
+    </div>
+
+    <div class="prod navy">
+      <span class="tag">银行 · 固收+</span>
+      <div class="code">银行理财 · R2 级 "稳健型"</div>
+      <h5 class="serif">"固收+" 类理财</h5>
+      <div class="key">
+        <div>业绩比较基准<span>2.5%–4.5%</span></div>
+        <div>风险等级<span>R2 （中低）</span></div>
+        <div>起购<span>1 元 – 1000 元</span></div>
+      </div>
+      <p class="note">以债为主、小比例股票/可转债增强收益。<b>看清楚"业绩比较基准"不是承诺收益</b>——理财早就不保本了。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">✱ 小知识 · "理财不等于存款"</div>
+    <p>2022 年开始，所有银行理财产品都转为 <b>"净值型"</b>——意思是每天会像基金一样有涨有跌，不再有"承诺利率"。你能看到业绩比较基准（比如"年化 3%"），但<b>那只是目标，不是承诺</b>。买之前一定要看风险等级（R1–R5）和招募说明书里的"最大回撤"。</p>
+  </div>
+</section>
+
+<!-- SECTION 4: Tier 3 products -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">BUCKET ③</div>
+    <div class="num serif" style="color:var(--terra-deep)">№ 04 · 长钱</div>
+    <h3 class="serif">成长配置：用<em>时间</em>换回报。</h3>
+    <p class="sub">目标：<b>长期（3–10 年）跑赢通胀和货基</b>，但愿意承受 -20% 甚至更多的短期波动。这一档要能承受"账面浮亏"不睡不着觉的能力，<b>看长不看短</b>。</p>
+  </div>
+
+  <div class="prod-grid">
+    <div class="prod terra">
+      <span class="tag">宽基 · A股核心</span>
+      <div class="code">华泰柏瑞沪深300ETF · 510300</div>
+      <h5 class="serif">沪深300 ETF</h5>
+      <div class="key">
+        <div>管理费<span>0.15% / 年（超低）</span></div>
+        <div>跟踪<span>A股最大300家公司</span></div>
+        <div>起投<span>场内100股起 · 场外10元起定投</span></div>
+      </div>
+      <p class="note">你买它，就是同时买了茅台、招行、宁德时代、比亚迪、美的……A 股最大的 300 家公司。<b>最适合"小白定投"的产品</b>之一，一笔就分散了300只股。</p>
+    </div>
+
+    <div class="prod terra">
+      <span class="tag">宽基 · 升级款</span>
+      <div class="code">中证A500 ETF（多家发行，2024 新增）</div>
+      <h5 class="serif">中证A500 ETF</h5>
+      <div class="key">
+        <div>管理费<span>0.15% / 年</span></div>
+        <div>跟踪<span>500家 · 更均衡的行业分布</span></div>
+        <div>特点<span>沪深300 的"升级换代"版</span></div>
+      </div>
+      <p class="note">2024 年推出的新指数，比沪深300 行业分布更均衡，金融占比更低、科技制造占比更高。<b>是沪深300 的"现代版"</b>，可以二选一。</p>
+    </div>
+
+    <div class="prod terra">
+      <span class="tag">宽基 · 中盘成长</span>
+      <div class="code">南方中证500ETF · 510500</div>
+      <h5 class="serif">中证500 ETF</h5>
+      <div class="key">
+        <div>管理费<span>0.15% / 年</span></div>
+        <div>跟踪<span>A股第 301–800 名（中盘）</span></div>
+        <div>风格<span>比沪深300 更成长、波动更大</span></div>
+      </div>
+      <p class="note">适合对"制造、科技、新能源"这类故事有信心的人。<b>波动比沪深300 更大</b>，长期也可能更有弹性。和沪深300 可以搭配定投。</p>
+    </div>
+
+    <div class="prod terra">
+      <span class="tag">QDII · 海外分散</span>
+      <div class="code">纳指100 ETF · 513100 等</div>
+      <h5 class="serif">海外宽基 QDII</h5>
+      <div class="key">
+        <div>管理费<span>0.5%–0.8% / 年</span></div>
+        <div>跟踪<span>美股科技 / 全球市场</span></div>
+        <div>注意<span>有溢价风险 · 额度有限</span></div>
+      </div>
+      <p class="note">用人民币买美股/港股的工具。<b>可以小比例配置（5–10%）</b>做地域分散。注意 QDII 经常有"高溢价"问题——二级市场价格可能比净值贵，别追着涨的时候买。</p>
+    </div>
+
+    <div class="prod gold">
+      <span class="tag">对冲 · Gold</span>
+      <div class="code">华安黄金ETF · 518880</div>
+      <h5 class="serif">黄金 ETF</h5>
+      <div class="key">
+        <div>管理费<span>0.5% / 年</span></div>
+        <div>跟踪<span>上海金交所金价</span></div>
+        <div>规模<span>~940 亿（流动性好）</span></div>
+      </div>
+      <p class="note">2025 年"<b>新三金</b>"（货币+债券+黄金）热潮的主角之一。黄金和股市、债市的相关性低，<b>作为 5–10% 配置有分散作用</b>。但黄金本身也波动大，不是"稳赚"。</p>
+    </div>
+
+    <div class="prod terra">
+      <span class="tag">进阶 · 卫星仓位</span>
+      <div class="code">行业主题 ETF · 消费/医药/科技</div>
+      <h5 class="serif">行业 / 主题 ETF</h5>
+      <div class="key">
+        <div>例如<span>消费ETF 510150 / 医药ETF 512010</span></div>
+        <div>定位<span>"核心-卫星"中的卫星</span></div>
+        <div>占比<span>建议不超过长钱的 20%</span></div>
+      </div>
+      <p class="note">等你对某个行业特别有信仰（比如你懂艺术行业、消费升级），可以少量加。<b>小白阶段不建议多</b>——行业集中的代价是波动大、容易"追高"。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: Illustrative portfolio -->
+<section class="section" style="background:linear-gradient(180deg,transparent,rgba(200,96,63,.04),transparent)">
+  <div class="section-head">
+    <div class="label">SAMPLE PORTFOLIO</div>
+    <div class="num serif">№ 05 · 一种可能的分配</div>
+    <h3 class="serif">把 3 万<em>分一次</em>看看。</h3>
+    <p class="sub">这<b>不是推荐</b>，是一个"例子"，让你看到"三笔钱"框架落到数字上的样子。具体比例要根据你的<b>性格</b>和<b>生活稳定性</b>来微调。</p>
+  </div>
+
+  <div class="allocation">
+    <div class="chart-wrap">
+      <div style="height:380px"><canvas id="allocChart"></canvas></div>
+      <div class="center-text">
+        <b class="serif">¥30,000</b>
+        <span class="label">TOTAL</span>
+      </div>
+    </div>
+
+    <div class="alloc-list">
+      <div class="alloc-item">
+        <div class="dot" style="background:var(--sage)"></div>
+        <div class="name">活钱 · 应急资金<em>余额宝 / 零钱通 / 银行活期</em></div>
+        <div class="val"><b>¥7,500</b><span>25%</span></div>
+      </div>
+      <div class="alloc-item">
+        <div class="dot" style="background:var(--navy)"></div>
+        <div class="name">稳钱 · 国债<em>储蓄国债 3 年期</em></div>
+        <div class="val"><b>¥6,000</b><span>20%</span></div>
+      </div>
+      <div class="alloc-item">
+        <div class="dot" style="background:#6D8BA5"></div>
+        <div class="name">稳钱 · 纯债基金<em>中短债基金</em></div>
+        <div class="val"><b>¥4,500</b><span>15%</span></div>
+      </div>
+      <div class="alloc-item">
+        <div class="dot" style="background:var(--terra)"></div>
+        <div class="name">长钱 · A股宽基<em>沪深300 / 中证A500 ETF 定投</em></div>
+        <div class="val"><b>¥7,500</b><span>25%</span></div>
+      </div>
+      <div class="alloc-item">
+        <div class="dot" style="background:#D98968"></div>
+        <div class="name">长钱 · 海外分散<em>纳指100 ETF</em></div>
+        <div class="val"><b>¥2,400</b><span>8%</span></div>
+      </div>
+      <div class="alloc-item">
+        <div class="dot" style="background:var(--gold)"></div>
+        <div class="name">长钱 · 黄金对冲<em>黄金 ETF 518880</em></div>
+        <div class="val"><b>¥2,100</b><span>7%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">✱ 解读这张图</div>
+    <p><b>稳 60% / 进 40%</b> 的结构。对一个 23 岁、收入刚起步的年轻人来说，这已经是偏进取的配置——因为时间还长。如果你的工作/收入不太稳定（自由职业、接单为主），可以把活钱提到 30%，长钱降到 30%。如果你爸妈还能 "兜底" 一部分，长钱可以加到 50%。<b>没有唯一答案，只有"对你来说合适"的答案。</b></p>
+  </div>
+</section>
+
+<!-- SECTION 6: Insurance -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">PROTECT FIRST · 保险基础</div>
+    <div class="num serif" style="color:var(--rose)">№ 06 · 先别急着投资</div>
+    <h3 class="serif">在 "投资" 前面，<em>先花几百块</em>买保险。</h3>
+    <p class="sub">这不是保险营销，是一个<b>基础数学问题</b>——一次大病可能花掉几十万，把你所有投资归零。用 1–2 千换几百万的保障，是 23 岁最划算的一笔"金融操作"。</p>
+  </div>
+
+  <div class="ins-grid">
+    <div class="ins-card">
+      <div class="pri essential">【必买】</div>
+      <h5 class="serif">百万医疗险</h5>
+      <div class="budget">¥200–400 <small>/ 年</small></div>
+      <p class="note">大病 400 万报销额度，1 万以上开始 100% 报销。<b>23 岁最便宜</b>，这是"杠杆率最高"的保障。</p>
+    </div>
+    <div class="ins-card">
+      <div class="pri essential">【必买】</div>
+      <h5 class="serif">综合意外险</h5>
+      <div class="budget">¥100–200 <small>/ 年</small></div>
+      <p class="note">意外身故、伤残、意外医疗。年轻人骑车上下班、旅行、滑雪都可能用到。<b>便宜到不买就亏</b>。</p>
+    </div>
+    <div class="ins-card">
+      <div class="pri">【推荐】</div>
+      <h5 class="serif">一年期重疾险</h5>
+      <div class="budget">¥300–800 <small>/ 年</small></div>
+      <p class="note">30–50 万保额，确诊即赔一笔钱可以自由支配（生病期间的收入补贴）。23岁保费最低。</p>
+    </div>
+    <div class="ins-card">
+      <div class="pri">【可选】</div>
+      <h5 class="serif">定期寿险</h5>
+      <div class="budget">¥150–400 <small>/ 年</small></div>
+      <p class="note">"万一不在了给家人"——<b>如果没有人经济上依赖你，可以不买</b>；如果父母年纪大了指望你，就买。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">✱ 保险原则</div>
+    <p><b>只买"消费型"，别买"返还型"/"理财型"保险</b>。返还型把保险和理财混在一起卖，收益一般比纯理财差得多，保费还贵 3–5 倍。23 岁买保险的全部预算 <b>控制在 1500–2500 元/年</b>就够了——从 3 万里拨一次年度预算，剩下的才是可投资部分。</p>
+  </div>
+</section>
+
+<!-- SECTION 6.5: Expert Voices -->
+<section class="section" style="background:linear-gradient(180deg,transparent,rgba(59,90,122,.04),transparent)">
+  <div class="section-head">
+    <div class="label">EXPERT VOICES · 专业声音</div>
+    <div class="num serif" style="color:var(--navy-deep)">№ 06½ · 不是我瞎说的</div>
+    <h3 class="serif">两位圈内人的<em>共识</em>。</h3>
+    <p class="sub">上面讲的那套"宽基为主、定投长持、核心-卫星"——<b>不是我编的</b>。这是中国理财圈子里最被认可的两种专业声音给出的一致建议。</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+    <div style="background:var(--paper-2);border-left:3px solid var(--navy);padding:32px 30px;border-radius:0 3px 3px 0">
+      <div class="label" style="color:var(--navy-deep);margin-bottom:14px">学院派 · ACADEMIC</div>
+      <h5 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:14px;color:var(--ink)">清华大学五道口金融学院</h5>
+      <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:19px;line-height:1.55;color:var(--ink);margin-bottom:18px;border-left:2px solid var(--rule);padding-left:18px">"宽基 ETF 长期收益稳健，行业主题 ETF 短期具有较高收益弹性。挑选 ETF 时需综合考虑<b style="color:var(--navy)">规模、流动性、跟踪误差、费率、溢价率</b>五个维度。"</div>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7">——《ETF 投资指南：产品选择与配置策略》<br>2025 年 11 月 · 五道口财富管理研究中心</p>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--ink-soft);line-height:1.75"><b style="color:var(--ink)">推荐的三种策略：</b>① 定投策略（你作为新手就用这个）② 核心-卫星策略（大头放宽基做"核心"，小头放行业/主题做"卫星"）③ 买入-持有-再平衡（每年调一次仓）。</div>
+    </div>
+
+    <div style="background:var(--paper-2);border-left:3px solid var(--terra);padding:32px 30px;border-radius:0 3px 3px 0">
+      <div class="label" style="color:var(--terra-deep);margin-bottom:14px">实战派 · PRACTITIONER</div>
+      <h5 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:14px;color:var(--ink)">银行螺丝钉<span style="font-size:14px;color:var(--ink-ghost);font-style:italic;font-family:'Lora',serif"> · 雪球成长最快的投资大V</span></h5>
+      <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:19px;line-height:1.55;color:var(--ink);margin-bottom:18px;border-left:2px solid var(--rule);padding-left:18px">"即使不懂宏观、不懂行业、不会分析公司基本面，只要<b style="color:var(--terra)">定期定额投资宽基指数</b>，长期就能超过大多数专业基金经理的平均业绩。"</div>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7">——《指数基金投资指南》<br>亚马逊基金类常年销量第一</p>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--ink-soft);line-height:1.75"><b style="color:var(--ink)">核心观念：</b>①"用价值投资理念挑出值得投的指数"（低估值时买，高估值时停）②"普通投资者入门以<b>宽基指数</b>为主，沪深300、中证500 这类"③"定投熨平择时难题"。</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:32px;border-left-color:var(--navy)">
+    <div class="cap" style="color:var(--navy-deep)">✱ 为什么这两位的话值得参考</div>
+    <p>清华五道口是<b>全中国研究财富管理的最高学术机构之一</b>，它的报告没有利益相关（不卖你产品）。银行螺丝钉是普通投资者视角——他本人公开披露的历年账户、定投操作可以复盘验证，<b>和那些只喊口号的"大师"不同</b>。两边都指向同一个结论：年轻人别折腾，宽基定投，长期持有。这不是巧合，<b>是财富积累的数学规律</b>。</p>
+  </div>
+</section>
+
+<!-- SECTION 7: Pitfalls -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">DON'T DO THIS · 避坑清单</div>
+    <div class="num serif" style="color:var(--alert)">№ 07 · 千万不要</div>
+    <h3 class="serif">这些<em>一碰就完</em>。</h3>
+    <p class="sub">都是真实的、每年都有人中招的坑。年轻人因为"想赶快赚到"、"朋友推荐不好意思拒绝"、"看不懂但觉得好像很厉害"这三种情绪最容易入坑。<b>记住一条：只要承诺保本 + 年化超过 8%，99% 是骗局</b>。</p>
+  </div>
+
+  <div class="danger">
+    <div class="cap">⚠ 红色警报 · 所有这些都是国家明令禁止或高风险</div>
+    <h4 class="serif">不碰清单</h4>
+    <ul>
+      <li><span class="x">✕</span><div><b>虚拟货币 / 代币 / 加密资产</b>中国境内所有虚拟货币相关业务均属<b>非法金融活动</b>。"挖矿""炒币""USDT理财"全部不合法，被骗无法报警追回。2025 年仍有大量"年化 292%"的骗局被曝光。</div></li>
+      <li><span class="x">✕</span><div><b>P2P、资金盘、互助盘、传销盘</b>"XX 财富""XX 理财"承诺月息 5–20%，前期还本金是拿新进入者的钱"击鼓传花"。P2P 行业已全面清退，新冒出来的任何"高返理财"都是换皮。</div></li>
+      <li><span class="x">✕</span><div><b>"荐股大师""内部群""老师带飞"</b>QQ群、微信群、抖音私信里的"免费荐股"——要么是诱导你买特定股后他们套现跑路，要么是最终拉你开通"期权""外汇"让你亏光。<b>所有正规机构都不会私信拉你</b>。</div></li>
+      <li><span class="x">✕</span><div><b>杠杆：融资融券 / 期货 / 永续合约</b>年轻人本金少，最容易被"放大收益"的故事吸引。<b>杠杆会让你在错一次的时候归零</b>，而正确十次也不一定赚回来。</div></li>
+      <li><span class="x">✕</span><div><b>原始股 / 代投 / 上市前份额</b>"朋友有内部渠道能拿到上市前的原始股"——90% 是新三板或根本不存在的标的。真正的好项目轮不到散户个人。</div></li>
+      <li><span class="x">✕</span><div><b>返还型 / 理财型 / 万能型保险</b>保险就做保障这一件事。把保险当理财卖的，保费贵、收益差、退保亏本金。<b>买消费型就够</b>。</div></li>
+      <li><span class="x">✕</span><div><b>不懂的衍生品：雪球、结构性存款、DMA</b>银行理财经理有时候会推荐，但这些产品条款复杂，小白看不懂"敲入敲出"的条件。<b>"看不懂就不买"永远是对的</b>。</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 8: Where to learn -->
+<section class="section">
+  <div class="section-head">
+    <div class="label">GO DEEPER · 继续学习</div>
+    <div class="num serif" style="color:var(--sage-deep)">№ 08 · 如果你想学更多</div>
+    <h3 class="serif">好的学习资源 &amp; 正规顾问在哪儿。</h3>
+    <p class="sub">理财是一个终身的事，第一年不用学太多。但如果你有兴趣，以下几个地方能帮你<b>正确地</b>入门。</p>
+  </div>
+
+  <div class="learn-grid">
+    <div class="learn-card">
+      <div class="cap">BOOKS · 必读书单</div>
+      <h5 class="serif">三本入门书</h5>
+      <ul>
+        <li><b>《小狗钱钱》</b>——博多·舍费尔。最温柔的金钱教育入门</li>
+        <li><b>《穷查理宝典》</b>——查理·芒格。投资 + 人生智慧</li>
+        <li><b>《指数基金投资指南》</b>——银行螺丝钉。中国语境的ETF入门</li>
+      </ul>
+    </div>
+    <div class="learn-card">
+      <div class="cap">APPS · 数据查询</div>
+      <h5 class="serif">把这几个收藏了</h5>
+      <ul>
+        <li><b>天天基金网 fund.eastmoney.com</b> 查基金历史、规模、费率</li>
+        <li><b>雪球 xueqiu.com</b> 讨论社区，但要警惕"带货"</li>
+        <li><b>Wind / 同花顺</b> 数据，行情</li>
+        <li><b>中国理财网</b>（银行理财产品备案查询）</li>
+      </ul>
+    </div>
+    <div class="learn-card">
+      <div class="cap">OFFICIAL · 持牌顾问渠道</div>
+      <h5 class="serif">哪里找"真的顾问"</h5>
+      <ul>
+        <li><b>四大行 + 招行</b>的理财经理（免费，但有推销倾向）</li>
+        <li>头部券商（中信/中金/华泰）<b>投顾服务</b>（有门槛，更专业）</li>
+        <li>独立理财顾问（IFA）<b>查从业资格</b> ——"基金从业""证券从业""CFP"</li>
+        <li>家人朋友里有正规金融从业者的，先请教一圈</li>
+      </ul>
+    </div>
+    <div class="learn-card">
+      <div class="cap">CHECK · 查机构正不正规</div>
+      <h5 class="serif">三步验真</h5>
+      <ul>
+        <li>中国<b>证监会官网</b>查证券 / 基金公司备案</li>
+        <li>中国<b>银保监会官网</b>查银行 / 保险公司</li>
+        <li>中国<b>理财网 chinawealth.com.cn</b>查理财产品备案编码</li>
+        <li><b>不在这三个官网能查到的，一律别信</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- closing -->
+<section class="closing">
+  <div class="wrap">
+    <h2 class="serif">说到底，<br>钱只是让你<em>有的选</em>的工具。</h2>
+    <p>理财不是让你变有钱，是让你<b>在想做什么选择的时候不被钱卡住</b>。想辞职去画画、想读一个研究生、想花一年在路上——这些选择的底气来自于：你有一笔应急的钱，一笔稳定的钱，和一笔慢慢长大的钱。</p>
+    <p style="margin-top:20px"><span class="ribbon">祝你的画画事业和你的钱，都慢慢长大。</span></p>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>⚠ Important Disclaimer · 免责声明</h5>
+        <p class="disclaim">
+          <b>本手册为理财科普内容，不构成任何投资建议或产品推荐。</b> 文中提及的具体产品名称（余额宝、沪深300ETF、黄金ETF等）仅作为对应品类的"举例说明"，用于帮助读者理解该类产品的形态，<b>不代表推荐、评级或保证</b>。所有投资都存在风险，包括本金损失风险。具体投资决策请咨询<b>有持牌资质的专业金融顾问</b>，并结合自身的风险承受能力、流动性需求、税务情况综合判断。本文信息截至 2026 年 4 月 17 日，市场数据和法规随时变化，请以最新公开披露为准。
+        </p>
+      </div>
+      <div>
+        <h5>Sources · 信息来源</h5>
+        <ul>
+          <li><a href="https://finance.sina.com.cn/money/lcxqs/2026-01-19/doc-inhhuuzz2932608.shtml" target="_blank">新浪财经 · "新三金" 成年轻人理财的新选择</a></li>
+          <li><a href="https://www.eeo.com.cn/2025/0203/709041.shtml" target="_blank">经济观察网 · 2025 基金配置建议丨财富配置手册</a></li>
+          <li><a href="https://www.pbcsf.tsinghua.edu.cn/__local/B/18/3F/D61030727CD6026F386201DCA33_6D42FB31_1EAF64.pdf" target="_blank">清华五道口 · ETF 投资指南 2025</a></li>
+          <li><a href="https://gks.mof.gov.cn/ztztz/guozaiguanli/gzfxdzs/" target="_blank">财政部 · 储蓄国债发行公告</a></li>
+          <li><a href="https://fundf10.eastmoney.com/jjfl_510300.html" target="_blank">天天基金 · 沪深300ETF 华泰柏瑞 510300</a></li>
+          <li><a href="http://fundf10.eastmoney.com/jjfl_510500.html" target="_blank">天天基金 · 中证500ETF 南方 510500</a></li>
+          <li><a href="http://fundf10.eastmoney.com/518880.html" target="_blank">天天基金 · 华安黄金ETF 518880</a></li>
+          <li><a href="https://zhuanlan.zhihu.com/p/699155842" target="_blank">知乎 · 2026 最新版 四大保险详解</a></li>
+          <li><a href="https://finance.sina.com.cn/jinrong/yh/2025-12-10/doc-inhaiiyw1688788.shtml" target="_blank">新浪财经 · 虚拟货币高息承诺背后藏陷阱</a></li>
+          <li><a href="https://www.gdjr.gov.cn/gdjr/tzjy/content/post_39855.html" target="_blank">广东省委金融办 · 防范虚拟货币风险</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="signoff">
+      <div>— 终 · 三万块的第一步 —</div>
+      <div>2026 / 04 / 17 · 为朋友而作</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'JetBrains Mono', monospace";
+Chart.defaults.color = '#8A7E6E';
+
+new Chart(document.getElementById('allocChart').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['活钱 · 应急','稳钱 · 国债','稳钱 · 纯债基金','长钱 · A股宽基','长钱 · 海外分散','长钱 · 黄金对冲'],
+    datasets: [{
+      data: [25, 20, 15, 25, 8, 7],
+      backgroundColor: ['#6B8E5A','#3B5A7A','#6D8BA5','#C8603F','#D98968','#C9A961'],
+      borderColor: '#F6EAD4',
+      borderWidth: 3,
+      hoverOffset: 12
+    }]
+  },
+  options: {
+    maintainAspectRatio: false, responsive: true, cutout: '62%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#2A2622', titleColor: '#F6EAD4', bodyColor: '#F6EAD4',
+        borderColor: '#C8603F', borderWidth: 1, padding: 12,
+        titleFont: { family: "'LXGW WenKai Screen'", size: 13 },
+        bodyFont: { family: "'JetBrains Mono'", size: 12 },
+        callbacks: {
+          label: (c) => ` ${c.parsed}%  ·  ¥${(c.parsed * 300).toLocaleString()}`
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
